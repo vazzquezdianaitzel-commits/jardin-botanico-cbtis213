@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Jardín Botánico CBTIS 213</title>
+
+  <!-- Librería QR -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- ICONOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html{
+      scroll-behavior: smooth;
+    }
+
+    body{
+      background: #edf7ed;
+      color:#183a1d;
+    }
+
+    /* HEADER */
+
+    header{
+      background:
+      linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+      url('https://images.unsplash.com/photo-1497250681960-ef046c08a56e?q=80&w=1600&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      height: 100vh;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:white;
+      padding:20px;
+    }
+
+    .contenido-header{
+      max-width:900px;
+      animation: aparecer 2s ease;
+    }
+
+    .contenido-header h1{
+      font-size:4rem;
+      margin-bottom:20px;
+      text-shadow: 3px 3px 10px black;
+    }
+
+    .contenido-header p{
+      font-size:1.3rem;
+      line-height:1.8;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      background:#2d6a4f;
+      color:white;
+      padding:15px 30px;
+      border-radius:40px;
+      text-decoration:none;
+      font-size:1.1rem;
+      transition:0.4s;
+      font-weight:bold;
+    }
+
+    .btn:hover{
+      background:#40916c;
+      transform: scale(1.05);
+    }
+
+    /* NAV */
+
+    nav{
+      background:#1b4332;
+      position: sticky;
+      top:0;
+      z-index:999;
+      padding:15px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.3);
+    }
+
+    nav ul{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:20px;
+      list-style:none;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      font-weight:bold;
+      transition:0.3s;
+      padding:10px 18px;
+      border-radius:30px;
+    }
+
+    nav a:hover{
+      background:#52b788;
+    }
+
+    /* INTRO */
+
+    .intro{
+      width:90%;
+      max-width:1200px;
+      margin:60px auto;
+      background:white;
+      padding:40px;
+      border-radius:25px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    }
+
+    .intro h2{
+      text-align:center;
+      margin-bottom:25px;
+      color:#2d6a4f;
+      font-size:2.5rem;
+    }
+
+    .intro p{
+      line-height:2;
+      text-align:justify;
+      font-size:1.1rem;
+    }
+
+    /* FILTRO */
+
+    .filtros{
+      width:90%;
+      max-width:1200px;
+      margin:auto;
+      margin-bottom:50px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .filtros input,
+    .filtros select{
+      padding:15px;
+      border-radius:15px;
+      border:none;
+      outline:none;
+      width:280px;
+      font-size:1rem;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    /* SECCIONES */
+
+    .planta{
+      width:90%;
+      max-width:1200px;
+      margin:50px auto;
+      background:white;
+      border-radius:25px;
+      overflow:hidden;
+      box-shadow:0 5px 20px rgba(0,0,0,0.15);
+      animation: aparecer 1s ease;
+    }
+
+    .contenido-planta{
+      display:flex;
+      flex-wrap:wrap;
+    }
+
+    .imagen{
+      flex:1 1 350px;
+      min-height:400px;
+    }
+
+    .imagen img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .texto{
+      flex:1 1 500px;
+      padding:35px;
+    }
+
+    .texto h2{
+      color:#2d6a4f;
+      font-size:2.5rem;
+      margin-bottom:20px;
+    }
+
+    .texto p{
+      margin-bottom:15px;
+      line-height:1.8;
+      text-align:justify;
+      font-size:1rem;
+    }
+
+    .texto strong{
+      color:#1b4332;
+    }
+
+    /* QR */
+
+    .qr-contenedor{
+      margin-top:30px;
+      text-align:center;
+      background:#edf7ed;
+      padding:20px;
+      border-radius:20px;
+    }
+
+    .qr{
+      margin:auto;
+      margin-top:15px;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#1b4332;
+      color:white;
+      text-align:center;
+      padding:30px;
+      margin-top:50px;
+    }
+
+    @keyframes aparecer{
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:768px){
+
+      .contenido-header h1{
+        font-size:2.5rem;
+      }
+
+      .contenido-header p{
+        font-size:1rem;
+      }
+
+      .texto h2{
+        font-size:2rem;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- INICIO -->
+  <header id="inicio">
+
+    <div class="contenido-header">
+
+      <h1><i class="fa-solid fa-leaf"></i> Jardín Botánico CBTIS 213</h1>
+
+      <p>
+        Bienvenidos al Jardín Botánico del CBTIS 213. 
+        Esta página fue creada con el propósito de dar a conocer algunas de las plantas 
+        que se encuentran dentro del jardín escolar, mostrando información importante 
+        sobre sus características, cuidados, origen y propiedades. 
+        Además, este proyecto busca fomentar el interés por la naturaleza y el cuidado del medio ambiente.
+      </p>
+
+      <a href="#todas" class="btn">Explorar Plantas</a>
+
+    </div>
+
+  </header>
+
+  <!-- MENÚ -->
+
+  <nav>
+
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#todas">Todos</a></li>
+      <li><a href="#nanche">Nanche</a></li>
+      <li><a href="#alocasias">Alocasias</a></li>
+      <li><a href="#majagua">Majagua</a></li>
+      <li><a href="#lantanas">Lantanas</a></li>
+      <li><a href="#anturios">Anturios</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- INTRODUCCIÓN -->
+
+  <section class="intro" id="todas">
+
+    <h2>Sobre Nuestro Proyecto</h2>
+
+    <p>
+      Este proyecto fue realizado por estudiantes con la finalidad de investigar y presentar 
+      información acerca de diferentes plantas que forman parte del Jardín Botánico del CBTIS 213. 
+      A través de esta página web se busca compartir conocimientos sobre la importancia de las plantas 
+      y su función dentro de los ecosistemas. También se implementaron códigos QR para que cualquier persona 
+      pueda acceder fácilmente a la información de cada planta utilizando un teléfono móvil.
+      <br><br>
+      Cada sección contiene datos relevantes como el origen de la planta, sus cuidados, 
+      propiedades medicinales u ornamentales, así como su tipo de reproducción y características principales.
+    </p>
+
+  </section>
+
+  <!-- FILTROS -->
+
+  <div class="filtros">
+
+    <input type="text" id="buscador" placeholder="Buscar planta...">
+
+    <select id="filtro">
+      <option value="todos">Filtrar por origen</option>
+      <option value="america">América Tropical</option>
+      <option value="asia">Asia Tropical</option>
+    </select>
+
+  </div>
+
+  <!-- NANCHE -->
+
+  <section class="planta america" id="nanche">
+
+    <div class="contenido-planta">
+
+      <div class="imagen">
+        <img src="nanches.jpg">
+      </div>
+
+      <div class="texto">
+
+        <h2>Nanche</h2>
+
+        <p><strong>Nombre científico:</strong> Byrsonima crassifolia.</p>
+
+        <p><strong>Origen:</strong> América tropical.</p>
+
+        <p><strong>Dónde se encuentra:</strong> Se localiza principalmente en regiones cálidas de México, Centroamérica y Sudamérica.</p>
+
+        <p><strong>Cuidados:</strong> Necesita bastante luz solar, clima cálido y un riego moderado. Puede crecer en suelos secos y resistentes.</p>
+
+        <p><strong>Características:</strong> El nanche es un árbol pequeño que produce frutos amarillos y aromáticos. Sus hojas son verdes y resistentes.</p>
+
+        <p><strong>Propiedades:</strong> Sus frutos contienen vitaminas y antioxidantes. En algunas regiones son utilizados para preparar bebidas y dulces.</p>
+
+        <p><strong>Tipo de reproducción:</strong> Se reproduce principalmente por semillas.</p>
+
+        <p>
+          Esta planta es muy importante en varias regiones de México debido a sus frutos, 
+          los cuales son consumidos por muchas personas. Además, representa una especie muy 
+          resistente al calor y adaptable a distintos tipos de suelo.
+        </p>
+
+        <div class="qr-contenedor">
+
+          <h3>QR del Nanche</h3>
+
+          <div id="qr-nanche" class="qr"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ALOCASIAS -->
+
+  <section class="planta asia" id="alocasias">
+
+    <div class="contenido-planta">
+
+      <div class="imagen">
+        <img src="alocasia.jpg">
+      </div>
+
+      <div class="texto">
+
+        <h2>Alocasias</h2>
+
+        <p><strong>Nombre científico:</strong> Alocasia macrorrhiza.</p>
+
+        <p><strong>Origen:</strong> Asia tropical.</p>
+
+        <p><strong>Dónde se encuentra:</strong> Se encuentra en jardines tropicales y lugares húmedos.</p>
+
+        <p><strong>Cuidados:</strong> Requiere humedad constante, sombra parcial y riego frecuente.</p>
+
+        <p><strong>Características:</strong> Posee hojas grandes y muy llamativas en forma de corazón.</p>
+
+        <p><strong>Propiedades:</strong> Es utilizada como planta ornamental por su belleza.</p>
+
+        <p><strong>Tipo de reproducción:</strong> Por división de rizomas.</p>
+
+        <p>
+          Las alocasias son plantas muy conocidas por sus enormes hojas decorativas. 
+          Son ideales para jardines y espacios naturales debido a su apariencia tropical.
+        </p>
+
+        <div class="qr-contenedor">
+
+          <h3>QR de Alocasias</h3>
+
+          <div id="qr-alocasias" class="qr"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- MAJAGUA -->
+
+  <section class="planta america" id="majagua">
+
+    <div class="contenido-planta">
+
+      <div class="imagen">
+        <img src="majagua.jpg">
+      </div>
+
+      <div class="texto">
+
+        <h2>Majagua</h2>
+
+        <p><strong>Nombre científico:</strong> Hibiscus tiliaceus.</p>
+
+        <p><strong>Origen:</strong> América tropical.</p>
+
+        <p><strong>Dónde se encuentra:</strong> Cerca de costas, ríos y zonas tropicales.</p>
+
+        <p><strong>Cuidados:</strong> Necesita bastante humedad y clima cálido.</p>
+
+        <p><strong>Características:</strong> Árbol resistente con flores amarillas muy vistosas.</p>
+
+        <p><strong>Propiedades:</strong> Sus fibras son utilizadas artesanalmente.</p>
+
+        <p><strong>Tipo de reproducción:</strong> Por semillas y esquejes.</p>
+
+        <p>
+          La majagua es una planta importante en zonas tropicales debido a su resistencia 
+          y utilidad. Sus flores y hojas llaman mucho la atención por sus colores.
+        </p>
+
+        <div class="qr-contenedor">
+
+          <h3>QR de Majagua</h3>
+
+          <div id="qr-majagua" class="qr"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- LANTANAS -->
+
+  <section class="planta america" id="lantanas">
+
+    <div class="contenido-planta">
+
+      <div class="imagen">
+        <img src="lantana.jpg">
+      </div>
+
+      <div class="texto">
+
+        <h2>Lantanas</h2>
+
+        <p><strong>Nombre científico:</strong> Lantana camara.</p>
+
+        <p><strong>Origen:</strong> América tropical.</p>
+
+        <p><strong>Dónde se encuentra:</strong> Jardines y zonas cálidas.</p>
+
+        <p><strong>Cuidados:</strong> Necesita mucho sol y poco riego.</p>
+
+        <p><strong>Características:</strong> Produce flores pequeñas y coloridas.</p>
+
+        <p><strong>Propiedades:</strong> Atrae mariposas y polinizadores.</p>
+
+        <p><strong>Tipo de reproducción:</strong> Por semillas y esquejes.</p>
+
+        <p>
+          Las lantanas son plantas muy utilizadas en jardines debido a la variedad de colores 
+          de sus flores. También ayudan a atraer insectos polinizadores.
+        </p>
+
+        <div class="qr-contenedor">
+
+          <h3>QR de Lantanas</h3>
+
+          <div id="qr-lantanas" class="qr"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ANTURIOS -->
+
+  <section class="planta america" id="anturios">
+
+    <div class="contenido-planta">
+
+      <div class="imagen">
+        <img src="anturios.jpg">
+      </div>
+
+      <div class="texto">
+
+        <h2>Anturios</h2>
+
+        <p><strong>Nombre científico:</strong> Anthurium andreanum.</p>
+
+        <p><strong>Origen:</strong> América tropical.</p>
+
+        <p><strong>Dónde se encuentra:</strong> Selvas húmedas y jardines ornamentales.</p>
+
+        <p><strong>Cuidados:</strong> Necesita humedad y sombra parcial.</p>
+
+        <p><strong>Características:</strong> Destaca por sus flores rojas brillantes.</p>
+
+        <p><strong>Propiedades:</strong> Muy utilizada como planta decorativa.</p>
+
+        <p><strong>Tipo de reproducción:</strong> Por semillas y división.</p>
+
+        <p>
+          Los anturios son plantas ornamentales muy conocidas por la belleza de sus flores. 
+          Son utilizadas frecuentemente para decoración de interiores y jardines.
+        </p>
+
+        <div class="qr-contenedor">
+
+          <h3>QR de Anturios</h3>
+
+          <div id="qr-anturios" class="qr"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      Proyecto Escolar - Jardín Botánico CBTIS 213 <br>
+      Elaborado por estudiantes para promover el conocimiento y cuidado de las plantas.
+    </p>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // GENERAR QR
+
+    const baseURL = window.location.href.split("#")[0];
+
+    new QRCode(document.getElementById("qr-nanche"), {
+      text: baseURL + "#nanche",
+      width: 150,
+      height: 150
+    });
+
+    new QRCode(document.getElementById("qr-alocasias"), {
+      text: baseURL + "#alocasias",
+      width: 150,
+      height: 150
+    });
+
+    new QRCode(document.getElementById("qr-majagua"), {
+      text: baseURL + "#majagua",
+      width: 150,
+      height: 150
+    });
+
+    new QRCode(document.getElementById("qr-lantanas"), {
+      text: baseURL + "#lantanas",
+      width: 150,
+      height: 150
+    });
+
+    new QRCode(document.getElementById("qr-anturios"), {
+      text: baseURL + "#anturios",
+      width: 150,
+      height: 150
+    });
+
+    // BUSCADOR
+
+    const buscador = document.getElementById("buscador");
+    const plantas = document.querySelectorAll(".planta");
+
+    buscador.addEventListener("keyup", () => {
+
+      const texto = buscador.value.toLowerCase();
+
+      plantas.forEach(planta => {
+
+        const contenido = planta.textContent.toLowerCase();
+
+        if(contenido.includes(texto)){
+          planta.style.display = "block";
+        } else {
+          planta.style.display = "none";
+        }
+
+      });
+
+    });
+
+    // FILTRO
+
+    const filtro = document.getElementById("filtro");
+
+    filtro.addEventListener("change", () => {
+
+      const valor = filtro.value;
+
+      plantas.forEach(planta => {
+
+        if(valor === "todos"){
+          planta.style.display = "block";
+        }
+        else if(planta.classList.contains(valor)){
+          planta.style.display = "block";
+        }
+        else{
+          planta.style.display = "none";
+        }
+
+      });
+
+    });
+
+  </script>
+
+</body>
+</html>
